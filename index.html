@@ -23,6 +23,7 @@
     body.dark-mode .bg-white { background-color: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important; }
     body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-100 { background-color: #0f172a !important; border-color: #334155 !important; }
     body.dark-mode .text-slate-900, body.dark-mode .text-slate-800 { color: #f8fafc !important; }
+    body.dark-mode #current-value { color: #60a5fa !important; }
     body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
     body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color: #94a3b8 !important; }
     body.dark-mode .border-slate-200, body.dark-mode .border-slate-300, body.dark-mode .divide-slate-200 > :not([hidden]) ~ :not([hidden]), body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155 !important; }
@@ -51,6 +52,7 @@
       pointer-events: none;
     }
     .tip-box-left { right: auto; left: 0; }
+    .tip-box-down { bottom: auto; top: calc(100% + 6px); }
 
     .tip-wrap:hover .tip-box { display: block; }
 
@@ -246,44 +248,55 @@
         </div>
         </div>
       </div>
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <button id="refresh-all-prices-btn" type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
-          <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>Refresh Prices</span>
-          <span id="last-price-refresh-label" class="text-[10px] font-medium text-slate-400 border-l border-slate-200 pl-2">Saved</span>
-        </button>
-        <label class="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 cursor-pointer select-none shadow-sm">
+      <div class="flex flex-col items-start sm:items-end gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="refresh-all-prices-btn" type="button"
+            class="h-9 inline-flex items-center gap-2 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+            <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Refresh Prices</span>
+            <span id="last-price-refresh-label" class="text-[10px] font-medium text-slate-400 border-l border-slate-200 pl-2">Saved</span>
+          </button>
+          <button id="open-alerts-box-btn" type="button"
+            class="relative h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+            <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span>Phone Alerts</span>
+            <span id="header-alerts-indicator" class="hidden -top-2 -right-2 absolute text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500 text-white shadow">
+              Update Required
+            </span>
+          </button>
+          <button id="dark-mode-toggle-btn" type="button" title="Cycle Light / Dark / Pink Theme"
+            class="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+            <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <span id="dark-mode-label">Light</span>
+          </button>
+          <button id="reorg-toggle-btn" type="button" title="Reorganise blocks on this page"
+            class="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+            <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Reorganise</span>
+          </button>
+          <div id="reorg-action-group" class="hidden inline-flex items-center gap-2">
+            <button id="reorg-save-btn" type="button"
+              class="h-9 inline-flex items-center px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+              Save
+            </button>
+            <button id="reorg-cancel-btn" type="button"
+              class="h-9 inline-flex items-center px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition">
+              Cancel
+            </button>
+          </div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200/90 bg-white/90 text-slate-600 cursor-pointer select-none shadow-sm hover:border-indigo-300 transition">
           <input id="include-fees-toggle" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
           <span>Include Brokerage Fees</span>
         </label>
-        <button id="open-alerts-box-btn" type="button"
-          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 transition">
-          <span>Phone Alerts</span>
-          <span id="header-alerts-indicator" class="hidden -top-2 -right-2 absolute text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500 text-white shadow">
-            Update Required
-          </span>
-        </button>
-        <button id="dark-mode-toggle-btn" type="button" title="Toggle Dark / Light Mode"
-          class="inline-flex items-center px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 transition">
-          <span id="dark-mode-label">Light</span>
-        </button>
-        <button id="reorg-toggle-btn" type="button" title="Reorganise blocks on this page"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm hover:border-indigo-300 transition">
-          <span>Reorganise</span>
-        </button>
-        <div id="reorg-action-group" class="hidden inline-flex items-center gap-2">
-          <button id="reorg-save-btn" type="button"
-            class="inline-flex items-center px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
-            Save
-          </button>
-          <button id="reorg-cancel-btn" type="button"
-            class="inline-flex items-center px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition">
-            Cancel
-          </button>
-        </div>
       </div>
     </header>
 
@@ -324,11 +337,24 @@
         </div>
       </div>
 
+      <!-- Minimal Money Distribution Bar -->
+      <section aria-label="Money Distribution" data-reorg-scope="tab-portfolio" data-reorg-id="port-dist" class="bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Money Distribution</h2>
+          <div id="concentration-alert-badge" class="tip-wrap text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            <span>Balanced</span>
+          </div>
+        </div>
+        <div class="relative h-10">
+          <canvas id="portfolio-distribution-chart"></canvas>
+        </div>
+      </section>
+
       <!-- Summary Cards -->
       <section aria-label="Portfolio Summary" data-reorg-scope="tab-portfolio" data-reorg-id="port-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div data-reorg-scope="kpi-portfolio" data-reorg-id="kpi-current" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Current Holdings Value</p>
-          <p id="current-value" class="text-2xl font-bold text-slate-900 mt-1">$0.00</p>
+          <p id="current-value" class="text-2xl font-bold text-blue-600 mt-1">$0.00</p>
           <p id="total-invested" class="text-xs text-slate-500 mt-1">Cost basis: $0.00</p>
         </div>
         <div data-reorg-scope="kpi-portfolio" data-reorg-id="kpi-unrealised" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -439,7 +465,13 @@
 
       <!-- Filters & Holdings List -->
       <section data-reorg-scope="tab-portfolio" data-reorg-id="port-table" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">My Portfolio Breakdown</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Clear view of what you invested, what it sells for today, and what it sells for at your target price.</p>
+          </div>
+        </div>
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Filter by holding status">
             <button type="button" data-status="all" class="status-tab px-3 py-1.5 text-xs font-semibold rounded-lg transition">
               All (<span id="count-all">0</span>)
@@ -480,19 +512,66 @@
           <p class="text-xs text-slate-400 mt-1">Try changing your filter or click "Reset My Portfolio".</p>
         </div>
 
-        <div id="table-wrapper" class="overflow-x-auto">
+        <div id="table-wrapper" class="overflow-x-auto lg:overflow-visible">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200">
-                <th class="px-4 py-3">Stock &amp; Broker</th>
-                <th class="px-4 py-3 text-right">Units</th>
-                <th class="px-4 py-3 text-right">Avg Buy</th>
-                <th class="px-4 py-3 text-right">Current / Exit</th>
-                <th class="px-4 py-3 text-right">Target Sell</th>
-                <th class="px-4 py-3 text-right">Net P&amp;L</th>
-                <th class="px-4 py-3 text-right">Est. CGT</th>
-                <th class="px-4 py-3">Suggestions</th>
-                <th class="px-4 py-3 text-right">Details</th>
+                <th class="px-4 py-3">Stock</th>
+                <th class="px-4 py-3 text-right">
+                  <span class="tip-wrap border-b border-dotted border-slate-400">
+                    Invested
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-indigo-300 mb-0.5">Total Invested</strong>
+                      Total money put into this stock: (Units × Avg Buy Price) plus buy brokerage fees (when Include Brokerage Fees is checked).
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3 text-right">
+                  <span class="tip-wrap border-b border-dotted border-slate-400">
+                    Current / Exit
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-indigo-300 mb-0.5">Current / Exit Price &amp; Sell Now</strong>
+                      Live ASX share price (or your final sale price for sold stocks). <strong>Sell now</strong> = Units × Price minus estimated sell brokerage.
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3 text-right">
+                  <span class="tip-wrap border-b border-dotted border-slate-400">
+                    Target Sell
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-emerald-300 mb-0.5">Target Sell &amp; At Target</strong>
+                      Your goal sell price per share. <strong>At target</strong> shows how much you'd receive (Units × Target − Sell Fee) if it hits that price.
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3 text-right">
+                  <span class="tip-wrap border-b border-dotted border-slate-400">
+                    Net P&amp;L
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-indigo-300 mb-0.5">Net Profit / Loss</strong>
+                      Current value (or net sale proceeds) + dividends received minus your total invested cost.
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3 text-right">
+                  <span class="tip-wrap border-b border-dotted border-slate-400">
+                    Est. CGT
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-rose-300 mb-0.5">Estimated CGT</strong>
+                      Australian Capital Gains Tax estimate: Taxable Gain × your marginal tax rate (50% discount applied for lots held over 12 months).
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3">
+                  <span class="tip-wrap tip-box-left-wrap border-b border-dotted border-slate-400">
+                    Signal
+                    <span class="tip-box tip-box-down">
+                      <strong class="block text-indigo-300 mb-0.5">Position Signal</strong>
+                      Quick status based on your gain/loss, target price, and 12-month CGT discount eligibility. Click Notify to send to your phone.
+                    </span>
+                  </span>
+                </th>
+                <th class="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody id="holdings-body" class="divide-y divide-slate-200 text-sm"></tbody>
@@ -561,19 +640,7 @@
         </div>
       </section>
 
-      <!-- Money Distribution Across Owned Stocks (Sideways Bar Graph) -->
-      <section data-reorg-scope="tab-insights" data-reorg-id="ins-2" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Money Distribution Across Owned Stocks</h3>
-            <p class="text-xs text-slate-500">How your current open holdings are weighted across each stock.</p>
-          </div>
-          <span id="concentration-alert-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Balanced</span>
-        </div>
-        <div class="relative h-28">
-          <canvas id="portfolio-distribution-chart"></canvas>
-        </div>
-      </section>
+
 
       <!-- AI Performance & Profit Summary -->
       <section data-reorg-scope="tab-insights" data-reorg-id="ins-3" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
@@ -2366,7 +2433,14 @@ jobs:
         .filter(s => s.status === 'open')
         .map(s => {
           const m = computeStockMetrics(s);
-          return { ticker: s.ticker, name: s.name || s.ticker, value: m.valueOrProceeds };
+          return {
+            ticker: s.ticker,
+            name: s.name || s.ticker,
+            value: m.valueOrProceeds,
+            invested: m.costBasis,
+            profit: m.profit,
+            profitPct: m.profitPct
+          };
         })
         .sort((a, b) => b.value - a.value);
 
@@ -2375,14 +2449,57 @@ jobs:
       const alertBadge = document.getElementById('concentration-alert-badge');
       if (alertBadge) {
         if (openItems.length === 0) {
-          alertBadge.textContent = 'No open holdings';
-          alertBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
-        } else if (topPct >= 60) {
-          alertBadge.textContent = `High Concentration: ${openItems[0].ticker} is ${topPct.toFixed(1)}%`;
-          alertBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+          alertBadge.innerHTML = '<span>No open holdings</span>';
+          alertBadge.className = 'tip-wrap text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
         } else {
-          alertBadge.textContent = `Balanced (Top: ${openItems[0].ticker} ${topPct.toFixed(1)}%)`;
-          alertBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+          const top3 = openItems.slice(0, 3);
+          const rest = openItems.slice(3);
+          const restValue = rest.reduce((s, x) => s + x.value, 0);
+          const restInvested = rest.reduce((s, x) => s + x.invested, 0);
+          const restProfit = rest.reduce((s, x) => s + x.profit, 0);
+          const restPct = total > 0 ? (restValue / total) * 100 : 0;
+
+          const top3Chips = top3.map(it => {
+            const p = total > 0 ? (it.value / total) * 100 : 0;
+            return `${escapeHtml(it.ticker)} ${p.toFixed(1)}%`;
+          });
+          if (rest.length > 0) {
+            top3Chips.push(`Other (${rest.length}) ${restPct.toFixed(1)}%`);
+          }
+
+          const tipRows = top3.map(it => {
+            const p = total > 0 ? (it.value / total) * 100 : 0;
+            const sgn = it.profit >= 0 ? '+' : '';
+            return `<div class="flex justify-between gap-3 py-0.5 border-b border-slate-700/60 last:border-0">
+              <span><strong>${escapeHtml(it.ticker)}</strong> (${p.toFixed(1)}%)</span>
+              <span>${formatCurrency(it.value)} · ${sgn}${formatCurrency(it.profit)}</span>
+            </div>`;
+          }).join('');
+
+          const restTipRow = rest.length > 0
+            ? `<div class="pt-1 mt-1 border-t border-slate-600">
+                <div class="flex justify-between gap-3 font-semibold text-amber-300">
+                  <span>Other (${rest.length} stocks · ${restPct.toFixed(1)}%)</span>
+                  <span>${formatCurrency(restValue)}</span>
+                </div>
+                <div class="text-[10px] text-slate-300 mt-0.5">
+                  ${rest.map(r => escapeHtml(r.ticker)).join(', ')} · Invested ${formatCurrency(restInvested)} · P&amp;L ${restProfit >= 0 ? '+' : ''}${formatCurrency(restProfit)}
+                </div>
+              </div>`
+            : '';
+
+          const pillColor = topPct >= 60
+            ? 'bg-amber-100 text-amber-800 border border-amber-200'
+            : 'bg-emerald-100 text-emerald-700 border border-emerald-200';
+          alertBadge.className = `tip-wrap text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${pillColor}`;
+          alertBadge.innerHTML = `
+            <span class="border-b border-dotted border-current">${top3Chips.join(' · ')}</span>
+            <span class="tip-box tip-box-down" style="width: 280px;">
+              <strong class="block text-indigo-300 mb-1">Money Distribution Breakdown</strong>
+              ${tipRows}
+              ${restTipRow}
+            </span>
+          `;
         }
       }
 
@@ -2392,30 +2509,39 @@ jobs:
         type: 'bar',
         data: {
           labels: ['Portfolio'],
-          datasets: openItems.map((item, idx) => {
-            const pct = total > 0 ? ((item.value / total) * 100).toFixed(1) : '0.0';
-            return {
-              label: `${item.ticker} (${pct}%)`,
-              data: [Number(item.value.toFixed(2))],
-              backgroundColor: colors[idx % colors.length],
-              borderColor: '#ffffff',
-              borderWidth: 1.5,
-              barThickness: 34
-            };
-          })
+          datasets: openItems.map((item, idx) => ({
+            label: item.ticker,
+            data: [Number(item.value.toFixed(2))],
+            backgroundColor: colors[idx % colors.length],
+            borderColor: '#ffffff',
+            borderWidth: 1.5,
+            borderRadius: 4,
+            barThickness: 24,
+            metaItem: item
+          }))
         },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            legend: { display: false },
             tooltip: {
               callbacks: {
-                label: ctx => {
-                  const v = Number(ctx.raw) || 0;
-                  const pct = total > 0 ? ((v / total) * 100).toFixed(1) : '0.0';
-                  return `${ctx.dataset.label.split(' ')[0]}: ${formatCurrency(v)} (${pct}%)`;
+                title: (items) => {
+                  const it = items[0]?.dataset?.metaItem;
+                  return it ? `${it.ticker} — ${it.name}` : '';
+                },
+                label: (ctx) => {
+                  const it = ctx.dataset.metaItem;
+                  if (!it) return '';
+                  const pct = total > 0 ? ((it.value / total) * 100).toFixed(1) : '0.0';
+                  const sign = it.profit >= 0 ? '+' : '';
+                  return [
+                    `Current Value: ${formatCurrency(it.value)} (${pct}% of portfolio)`,
+                    `Invested: ${formatCurrency(it.invested)}`,
+                    `Net P&L: ${sign}${formatCurrency(it.profit)} (${sign}${it.profitPct.toFixed(1)}%)`
+                  ];
                 }
               }
             }
@@ -2424,8 +2550,7 @@ jobs:
             x: {
               stacked: true,
               max: total > 0 ? Number(total.toFixed(2)) : undefined,
-              ticks: { callback: v => '$' + Number(v).toLocaleString() },
-              grid: { color: '#f1f5f9' }
+              display: false
             },
             y: {
               stacked: true,
@@ -2652,10 +2777,10 @@ jobs:
 
       // Update charts & AI summary
       if (activePage === 'portfolio') {
+        renderPortfolioDistributionChart();
         renderPortfolioProfitChart(overallProfit, realised, openCost);
       } else if (activePage === 'insights') {
         renderLargestShareChart();
-        renderPortfolioDistributionChart();
         renderAiPerformanceSummary(openValue, openCost, unrealised, realised, overallProfit, totalFees);
         renderDividendIncomeCard();
         renderGoalTrackerCard(openValue);
@@ -2736,48 +2861,40 @@ jobs:
             ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-600 text-white ml-1">TARGET HIT</span>'
             : '';
 
+          const estSellFeeNow = includeFees ? (BROKER_FEES[stock.broker] || 0) : 0;
+          const sellNowNet = Math.max(0, m.valueOrProceeds - estSellFeeNow);
           const priceCell = isOpen
-            ? `<input type="number" min="0.001" step="any" value="${stock.currentPrice}" data-id="${escapeHtml(stock.id)}"
-                aria-label="Current price for ${escapeHtml(stock.ticker)}"
-                class="price-edit w-24 text-right px-2 py-1 text-sm text-slate-900 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />`
-            : `<span class="text-slate-400">${formatUnitPrice(m.currentOrExitPrice)} (Sold)</span>`;
+            ? `<div class="flex flex-col items-end">
+                <input type="number" min="0.001" step="any" value="${stock.currentPrice}" data-id="${escapeHtml(stock.id)}"
+                  aria-label="Current price for ${escapeHtml(stock.ticker)}"
+                  class="price-edit w-24 text-right px-2 py-1 text-sm font-semibold text-slate-900 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div class="text-xs font-semibold text-slate-700 mt-1">Sell now: ${formatCurrency(sellNowNet)}</div>
+              </div>`
+            : `<div class="flex flex-col items-end">
+                <span class="text-slate-400 font-medium">${formatUnitPrice(m.currentOrExitPrice)}</span>
+                <div class="text-[11px] text-slate-400 mt-0.5">Sold for ${formatCurrency(m.valueOrProceeds)}</div>
+              </div>`;
 
           let targetCell = '<span class="text-xs text-slate-400">Closed</span>';
           if (isOpen) {
             const targetVal = stock.targetPrice !== null && stock.targetPrice > 0 ? stock.targetPrice : '';
-            let pctAwayHtml = '';
-            if (targetVal) {
+            let targetGrossValHtml = '';
+            let takeHomeHtml = '';
+            if (targetVal && targetVal > 0) {
+              const sellFee = includeFees ? (stock.broker === 'CommSec' ? 29.5 : stock.broker === 'SelfWealth' ? 9.5 : 0) : 0;
+              const estSellProceeds = Math.max(0, (m.totalUnits * targetVal) - sellFee);
               const pctAway = ((targetVal - stock.currentPrice) / stock.currentPrice) * 100;
-              pctAwayHtml = pctAway <= 0
-                ? '<div class="text-[11px] font-semibold text-emerald-600 mt-0.5">Target reached!</div>'
-                : `<div class="text-[11px] text-slate-400 mt-0.5">${pctAway.toFixed(1)}% to go</div>`;
+              const awayLabel = pctAway <= 0 ? 'Target reached!' : `${pctAway.toFixed(1)}% away`;
+              const th = calcTakeHomeAtPrice(stock, targetVal);
+              const thSign = th.takeHomeProfit >= 0 ? '+' : '';
+              targetGrossValHtml = `<div class="text-xs font-semibold text-indigo-700 mt-1">At target: ${formatCurrency(estSellProceeds)}</div>`;
             }
-            const tz = targetZones.find(t => t.ticker === stock.ticker);
-            const buyTargetHtml = (tz && tz.buyTarget > 0)
-              ? `<div class="text-[10px] font-semibold text-blue-600 mt-0.5">Buy target: $${tz.buyTarget.toFixed(2)}${stock.currentPrice <= tz.buyTarget ? ' (Hit!)' : ''}</div>`
-              : '';
-            const takeHomeHtml = (targetVal && targetVal > 0)
-              ? (() => {
-                  const th = calcTakeHomeAtPrice(stock, targetVal);
-                  const thSign = th.takeHomeProfit >= 0 ? '+' : '';
-                  const thCls = th.takeHomeProfit >= 0 ? 'text-emerald-700' : 'text-rose-600';
-                  return `<div class="tip-wrap text-[10px] ${thCls} mt-0.5 border-b border-dotted border-current">
-                    Take-home: ${thSign}${formatCurrency(th.takeHomeProfit)}
-                    <span class="tip-box">
-                      <strong class="block text-emerald-300 mb-0.5">Take-Home Profit</strong>
-                      What you actually pocket after selling at $${Number(targetVal).toFixed(2)}, minus your cost basis, brokerage fees, and estimated CGT (${formatCurrency(th.estCgt)}).
-                    </span>
-                  </div>`;
-                })()
-              : '';
             targetCell = `
               <div class="flex flex-col items-end">
                 <input type="number" min="0.001" step="any" placeholder="Set" value="${targetVal}" data-target-id="${escapeHtml(stock.id)}"
                   aria-label="Target sell price for ${escapeHtml(stock.ticker)}"
-                  class="target-edit w-24 text-right px-2 py-1 text-sm text-slate-900 rounded-md border ${m.targetHit ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-white'} focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                ${pctAwayHtml}
-                ${takeHomeHtml}
-                ${buyTargetHtml}
+                  class="target-edit w-24 text-right px-2 py-1 text-sm font-semibold text-slate-900 rounded-md border ${m.targetHit ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-white'} focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                ${targetGrossValHtml}
               </div>
             `;
           }
@@ -2785,13 +2902,7 @@ jobs:
           const sug = getStockSuggestion(stock, m);
           const suggestionCell = isOpen
             ? `<div class="flex items-center gap-1.5 flex-wrap">
-                <span class="tip-wrap">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sug.badgeClass}">${escapeHtml(sug.action)}</span>
-                  <span class="tip-box">
-                    <strong class="block text-indigo-300 mb-0.5">${escapeHtml(stock.ticker)} · ${escapeHtml(sug.action)}</strong>
-                    ${escapeHtml(sug.reason)}
-                  </span>
-                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sug.badgeClass}">${escapeHtml(sug.action)}</span>
                 <button type="button" data-notify-sug="${escapeHtml(stock.id)}" title="Send this suggestion to your phone"
                   class="notify-sug-btn text-[10px] font-semibold text-indigo-600 hover:underline">
                   Notify
@@ -2801,7 +2912,7 @@ jobs:
 
           const tradeRows = isExpanded ? `
             <tr class="${isOpen ? 'bg-indigo-50/30' : 'bg-slate-100'}">
-              <td colspan="9" class="px-4 py-3">
+              <td colspan="8" class="px-4 py-3">
                 <div class="text-xs text-slate-600 space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 font-semibold text-slate-700 mb-2">
                     <span>Trade Breakdown (${stock.trades.length} ${stock.trades.length === 1 ? 'lot' : 'lots'}) · Total Value / Proceeds: ${formatCurrency(m.valueOrProceeds)}</span>
@@ -2866,58 +2977,42 @@ jobs:
 
           return `
             <tr class="transition ${rowBgClass}">
-              <td class="px-4 py-3">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="${tickerClass}">${escapeHtml(stock.ticker)}</span>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2 flex-nowrap">
+                  <span class="${tickerClass} text-base">${escapeHtml(stock.ticker)}</span>
                   ${statusBadge}
                   ${targetHitBadge}
                 </div>
-                <div class="text-xs ${isOpen ? 'text-slate-500' : 'text-slate-400'} mt-0.5">${escapeHtml(stock.name || '')} · ${escapeHtml(stock.broker)}</div>
-              </td>
-              <td class="px-4 py-3 text-right ${textCellClass}">${m.totalUnits.toLocaleString()}</td>
-              <td class="px-4 py-3 text-right ${textCellClass}">
-                <div>${formatUnitPrice(m.avgBuyPrice)}</div>
-                ${isOpen ? `<div class="tip-wrap text-[11px] text-slate-400 border-b border-dotted border-slate-300">
-                  Break-even: ${formatUnitPrice(m.breakEvenPrice)}
-                  <span class="tip-box">
-                    <strong class="block text-indigo-300 mb-0.5">Break-Even Price</strong>
-                    The minimum share price needed to cover your buy cost plus buy &amp; sell brokerage fees (minus dividends received): (Cost + Est. Sell Fee − Dividends) ÷ Units.
-                  </span>
-                </div>` : ''}
-              </td>
-              <td class="px-4 py-3 text-right">${priceCell}</td>
-              <td class="px-4 py-3 text-right">${targetCell}</td>
-              <td class="px-4 py-3 text-right font-semibold ${profitColor}">
-                <div class="tip-wrap">
-                  <div class="border-b border-dotted border-current inline-block">${sign}${formatCurrency(m.profit)}</div>
-                  <div class="text-xs font-normal">${sign}${m.profitPct.toFixed(2)}%</div>
-                  <span class="tip-box">
-                    <strong class="block text-indigo-300 mb-0.5">Net Profit / Loss (P&amp;L)</strong>
-                    ${isOpen ? 'Current market value plus dividends minus your total buy cost (including buy brokerage fees if toggled on).' : 'Net sale proceeds (after sell fees) plus dividends minus your total buy cost.'}
-                  </span>
+                <div class="flex items-center gap-1.5 flex-wrap text-xs ${isOpen ? 'text-slate-500' : 'text-slate-400'} mt-1">
+                  <span>${escapeHtml(stock.name || stock.ticker)}</span>
+                  <span>·</span>
+                  <select data-broker-id="${escapeHtml(stock.id)}" aria-label="Broker for ${escapeHtml(stock.ticker)}"
+                    class="broker-edit text-[11px] font-medium px-1.5 py-0.5 rounded border border-slate-200 bg-white text-slate-600 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer">
+                    <option value="CommSec" ${stock.broker === 'CommSec' ? 'selected' : ''}>CommSec</option>
+                    <option value="SelfWealth" ${stock.broker === 'SelfWealth' ? 'selected' : ''}>SelfWealth</option>
+                    <option value="Other" ${stock.broker === 'Other' ? 'selected' : ''}>Other</option>
+                  </select>
                 </div>
+              </td>
+              <td class="px-4 py-3.5 text-right ${textCellClass}">
+                <div class="font-semibold text-slate-800">${formatCurrency(m.costBasis)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${m.totalUnits.toLocaleString()} units · Avg ${formatUnitPrice(m.avgBuyPrice)}</div>
+              </td>
+              <td class="px-4 py-3.5 text-right">${priceCell}</td>
+              <td class="px-4 py-3.5 text-right">${targetCell}</td>
+              <td class="px-4 py-3 text-right font-semibold ${profitColor}">
+                <div>${sign}${formatCurrency(m.profit)}</div>
+                <div class="text-xs font-normal">${sign}${m.profitPct.toFixed(2)}%</div>
               </td>
               <td class="px-4 py-3 text-right">
                 ${(() => {
                   const cgt = calcStockCGT(stock);
                   if (cgt.netGain <= 0) {
-                    return `<div class="tip-wrap">
-                      <div class="text-xs font-semibold text-slate-400">$0.00</div>
-                      <div class="text-[10px] text-slate-400 border-b border-dotted border-slate-300 inline-block">Capital loss</div>
-                      <span class="tip-box">
-                        <strong class="block text-rose-300 mb-0.5">Capital Loss (${formatCurrency(cgt.netGain)})</strong>
-                        Sale value minus cost basis &amp; brokerage fees is negative, so $0 CGT is owed. Realised capital losses can offset future capital gains.
-                      </span>
-                    </div>`;
+                    return `<div class="text-xs font-semibold text-slate-400">$0.00</div>
+                      <div class="text-[10px] text-slate-400">Capital loss</div>`;
                   }
-                  return `<div class="tip-wrap">
-                    <div class="text-xs font-bold text-rose-600 border-b border-dotted border-current inline-block">-${formatCurrency(cgt.estimatedTax)}</div>
-                    <div class="text-[10px] text-rose-500 font-medium">${cgt.has12mLot ? '50% CGT tax cut (12M+)' : 'Full CGT rate'}</div>
-                    <span class="tip-box">
-                      <strong class="block text-rose-300 mb-0.5">Estimated CGT Owed</strong>
-                      Tax owed reduces your net profit: Taxable Gain (${formatCurrency(cgt.taxableGain)}) × ${Math.round(cgt.rate * 100)}% marginal rate.${cgt.has12mLot ? ' Holding >12 months cuts your taxable gain in half (50% ATO discount).' : ''}
-                    </span>
-                  </div>`;
+                  return `<div class="text-xs font-bold text-rose-600">-${formatCurrency(cgt.estimatedTax)}</div>
+                    <div class="text-[10px] text-rose-500 font-medium">${cgt.has12mLot ? '50% CGT tax cut (12M+)' : 'Full CGT rate'}</div>`;
                 })()}
               </td>
               <td class="px-4 py-3 align-top">${suggestionCell}</td>
@@ -3721,6 +3816,17 @@ if now.weekday() == 4 and now.hour == 6:
     // Table Delegation
     const tbody = document.getElementById('holdings-body');
     tbody.addEventListener('change', (e) => {
+      if (e.target.classList.contains('broker-edit')) {
+        const id = e.target.getAttribute('data-broker-id');
+        const stock = portfolio.find(s => s.id === id);
+        if (stock) {
+          stock.broker = e.target.value;
+          savePortfolio();
+          render();
+          showToast(`Updated ${stock.ticker} broker to ${stock.broker}`);
+        }
+        return;
+      }
       if (e.target.classList.contains('div-edit')) {
         const id = e.target.getAttribute('data-div-id');
         const val = Math.max(0, parseFloat(e.target.value) || 0);
@@ -4436,11 +4542,37 @@ if now.weekday() == 4 and now.hour == 6:
       showToast('Logged Dec 2026 investment habit!');
     });
 
-    // Refresh All Live ASX Prices Button
-    document.getElementById('refresh-all-prices-btn').addEventListener('click', async () => {
+    // Live ASX Market Price Auto-Sync & Manual Refresh
+    let lastLivePriceSyncMs = 0;
+    let isRefreshingPrices = false;
+
+    async function fetchAsxMarketPrice(ticker) {
+      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}.AX?range=1d&interval=1d`;
+      const endpoints = [
+        targetUrl,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+      ];
+      for (const url of endpoints) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const res = data && data.chart && data.chart.result && data.chart.result[0];
+          if (res && res.meta && res.meta.regularMarketPrice) {
+            return Number(res.meta.regularMarketPrice);
+          }
+        } catch (err) {}
+      }
+      return null;
+    }
+
+    async function refreshAllLivePrices(silent = false) {
+      if (isRefreshingPrices) return;
+      isRefreshingPrices = true;
       const btn = document.getElementById('refresh-all-prices-btn');
       const label = document.getElementById('last-price-refresh-label');
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       if (label) label.textContent = '...';
 
       const tickers = new Set([
@@ -4450,34 +4582,46 @@ if now.weekday() == 4 and now.hour == 6:
       let updatedCount = 0;
 
       await Promise.all(Array.from(tickers).map(async tk => {
-        try {
-          const resp = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(tk)}.AX?range=1d&interval=1d`);
-          if (resp.ok) {
-            const data = await resp.json();
-            const res = data && data.chart && data.chart.result && data.chart.result[0];
-            if (res && res.meta && res.meta.regularMarketPrice) {
-              const livePrice = Number(res.meta.regularMarketPrice);
-              portfolio.forEach(s => { if (s.ticker === tk && s.status === 'open') s.currentPrice = livePrice; });
-              targetZones.forEach(t => { if (t.ticker === tk) t.currentPrice = livePrice; });
-              updatedCount++;
-            }
-          }
-        } catch (err) {}
+        const livePrice = await fetchAsxMarketPrice(tk);
+        if (livePrice !== null && !isNaN(livePrice) && livePrice > 0) {
+          portfolio.forEach(s => { if (s.ticker === tk && s.status === 'open') s.currentPrice = livePrice; });
+          targetZones.forEach(t => { if (t.ticker === tk) t.currentPrice = livePrice; });
+          updatedCount++;
+        }
       }));
 
-      btn.disabled = false;
-      btn.innerHTML = `<svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg><span>Refresh Prices</span><span id="last-price-refresh-label" class="text-[10px] font-medium text-slate-400 border-l border-slate-200 pl-2"></span>`;
+      isRefreshingPrices = false;
+      if (btn) btn.disabled = false;
       const newLabel = document.getElementById('last-price-refresh-label');
       const nowStr = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
+
       if (updatedCount > 0) {
-        savePortfolio();
-        saveTargetZones();
+        lastLivePriceSyncMs = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolio));
+          localStorage.setItem(TARGETS_STORAGE_KEY, JSON.stringify(targetZones));
+        } catch (e) {}
         render();
-        if (newLabel) newLabel.textContent = nowStr;
-        showToast(`Refreshed ${updatedCount} live ASX prices!`);
+        if (newLabel) newLabel.textContent = `Live · ${nowStr}`;
+        if (!silent) showToast(`Updated ${updatedCount} live ASX market prices!`);
       } else {
-        if (newLabel) newLabel.textContent = nowStr;
-        showToast('Live feed blocked in preview — open HTML in browser for live ASX refresh');
+        if (newLabel) newLabel.textContent = silent ? 'Saved' : nowStr;
+        if (!silent) showToast('Live feed blocked in preview — works automatically on GitHub Pages or browser');
+      }
+    }
+
+    document.getElementById('refresh-all-prices-btn').addEventListener('click', () => {
+      refreshAllLivePrices(false);
+    });
+
+    // Auto-sync live market prices on open, every 5 minutes, and when returning to the tab
+    setTimeout(() => refreshAllLivePrices(true), 600);
+    setInterval(() => {
+      if (!document.hidden) refreshAllLivePrices(true);
+    }, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - lastLivePriceSyncMs > 2 * 60 * 1000) {
+        refreshAllLivePrices(true);
       }
     });
 
