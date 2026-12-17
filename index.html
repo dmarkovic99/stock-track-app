@@ -1440,10 +1440,10 @@ jobs:
     const ASX_POPULAR_QUOTES = {
       CBA: 156.40, NAB: 39.20, WBC: 33.15, ANZ: 31.40, MQG: 228.50,
       CSL: 282.00, WES: 72.80, WOW: 31.60, TLS: 4.02, FMG: 19.45,
-      RIO: 118.90, BHP: 56.10, WTC: 52.91, XRO: 168.50, REA: 234.00,
+      RIO: 118.90, BHP: 56.10, WTC: 55.65, XRO: 168.50, REA: 234.00,
       GMG: 37.40, TCL: 13.15, ALL: 66.80, QAN: 8.95, WDS: 24.60,
       STO: 6.85, S32: 3.48, PLS: 2.35, MIN: 34.20, AGL: 9.20,
-      MAQ: 63.43, VAS: 102.40, IVV: 60.80, NDQ: 49.20, A200: 138.50,
+      MAQ: 63.43, VAS: 102.40, IVV: 60.80, NDQ: 49.20, A200: 146.18,
       VGS: 161.27, A2M: 5.57
     };
     let targetZones = loadTargetZones();
@@ -1600,9 +1600,9 @@ jobs:
       {
         ticker: 'WTC',
         name: 'WiseTech Global Ltd',
-        price: 52.91,
-        range52w: '$28.76 – $75.04',
-        pattern: 'Strong 6-month recovery (+42% over 6M), consolidating around $52–$54 in early Dec.',
+        price: 55.65,
+        range52w: '$28.76 – $70.75',
+        pattern: 'Trading around $55.65 (prev close $55.29, market cap $18.34B) · 52-week range $28.76–$70.75.',
         whatItDoes: 'Global logistics & supply-chain execution software (CargoWise) used by major freight forwarders.',
         currentActivity: 'Reaffirmed FY27 revenue guidance ($1.48B–$1.54B) and $10M in AI-led net cost savings at Nov 2026 AGM.',
         source: 'Ord Minnett (Motley Fool, 10 Dec 2026) & The Bull (7 Dec 2026)',
@@ -5021,36 +5021,8 @@ if now.weekday() == 4 and now.hour == 6:
         greetingPrefs.name = (greetNameInput.value || '').trim();
         greetingPrefs.vibe = greetVibeSelect.value || 'motivational';
         try { localStorage.setItem(GREETING_STORAGE_KEY, JSON.stringify(greetingPrefs)); } catch (e) {}
-    
-    // Header Tools Cog Dropdown
-    const headerToolsToggle = document.getElementById('header-tools-toggle');
-    const headerToolsMenu = document.getElementById('header-tools-menu');
-    if (headerToolsToggle && headerToolsMenu) {
-      const closeToolsMenu = () => {
-        headerToolsMenu.classList.add('hidden');
-        headerToolsToggle.setAttribute('aria-expanded', 'false');
-      };
-      headerToolsToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = !headerToolsMenu.classList.contains('hidden');
-        headerToolsMenu.classList.toggle('hidden', isOpen);
-        headerToolsToggle.setAttribute('aria-expanded', String(!isOpen));
-      });
-      document.addEventListener('click', (e) => {
-        if (!headerToolsMenu.contains(e.target) && !headerToolsToggle.contains(e.target)) {
-          closeToolsMenu();
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeToolsMenu();
-      });
-      ['open-alerts-box-btn', 'reorg-toggle-btn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('click', closeToolsMenu);
-      });
-    }
-
-    setTimeBasedWelcomeMessage();
+        if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
+        setTimeBasedWelcomeMessage();
         greetPop.classList.add('hidden');
         showToast('Greeting updated!');
       });
@@ -6131,6 +6103,35 @@ if now.weekday() == 4 and now.hour == 6:
           console.warn('Cloud listener error:', err);
           updateCloudUI('Sync error', 'text-rose-600');
         });
+      });
+    }
+
+
+    // Header Tools Cog Dropdown
+    const headerToolsToggle = document.getElementById('header-tools-toggle');
+    const headerToolsMenu = document.getElementById('header-tools-menu');
+    if (headerToolsToggle && headerToolsMenu) {
+      const closeToolsMenu = () => {
+        headerToolsMenu.classList.add('hidden');
+        headerToolsToggle.setAttribute('aria-expanded', 'false');
+      };
+      headerToolsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !headerToolsMenu.classList.contains('hidden');
+        headerToolsMenu.classList.toggle('hidden', isOpen);
+        headerToolsToggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', (e) => {
+        if (!headerToolsMenu.contains(e.target) && !headerToolsToggle.contains(e.target)) {
+          closeToolsMenu();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeToolsMenu();
+      });
+      ['open-alerts-box-btn', 'reorg-toggle-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeToolsMenu);
       });
     }
 
